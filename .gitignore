@@ -1,0 +1,15 @@
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+**/publish/
+**/TestResults/
+
+# Visual Studio / VS Code local state
+.vs/
+**/.vs/
+.vscode/
+
+# local env configuration
+**/appsettings.Development.json
+

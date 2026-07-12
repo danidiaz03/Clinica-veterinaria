@@ -1,0 +1,70 @@
+﻿@using ClinicaVeterinaria.Helpers
+@model ClinicaVeterinaria.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    string? user = Context.Session.GetObject<Empleado>("Empleado")?.DNI;
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-sm" style="max-width: 400px; width: 100%; padding: 20px; border-radius: 8px;">
+        <h3 class="text-center mb-4" style="color: #2C3E50;">Inicio de sesión</h3>
+
+        @if (user != null)
+        {
+            <form method="post" asp-action="FastLogin">
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success w-100 py-3" style="font-size: 16px;">Iniciar sesión</button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <label for="DNI" class="form-label">DNI</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" id="DNI" class="form-control" asp-for="DNI" placeholder="Introduce tu DNI" />
+                    </div>
+                    <span asp-validation-for="DNI" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" id="password" class="form-control" asp-for="Password" placeholder="Introduce tu contraseña" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-3" style="font-size: 16px;">Iniciar sesión</button>
+            </form>
+
+            <br />
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger" role="alert">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        alert("Para ver los accesos ir a https://github.com/danidiaz03/TFG y ver el archivo TFG.txt");
+    </script>
+}

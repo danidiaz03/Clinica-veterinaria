@@ -1,0 +1,53 @@
+﻿@model ClinicaVeterinaria.Models.CitasMascotasEmpleados
+
+@{
+    ViewData["Title"] = "Citas no completadas";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">📅 Citas no completadas pasadas</h2>
+
+    <div class="mb-3 d-flex justify-content-between align-items-center">
+        <h4>Listado de citas</h4>
+        @if (Model.Citas.Any())
+        {
+            <form asp-action="EliminarCitasNoCompletadas" method="post">
+                <button type="submit" class="btn btn-danger">🗑 Eliminar todas</button>
+            </form>
+        }
+        
+    </div>
+
+    @if (!Model.Citas.Any())
+    {
+        <div class="alert alert-info">No hay citas no completadas pendientes de eliminar.</div>
+    }
+    else
+    {
+    <div class="table-responsive">   
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Mascota</th>
+                    <th>Veterinario</th>
+                    <th>Motivo</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cita in Model.Citas)
+                {
+                    <tr>
+                        <td>@cita.FechaCita.ToString("dd/MM/yyyy")</td>
+                        <td>@Model.Mascotas.FirstOrDefault(m => m.IdMascota == cita.IdMascota)?.Nombre</td>
+                        <td>@Model.Empleados.FirstOrDefault(e => e.IdEmple == cita.IdEmple)?.Nombre</td>
+                        <td>@cita.Motivo</td>
+                        <td>@cita.Observaciones</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div> 
+    }
+</div>

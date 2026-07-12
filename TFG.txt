@@ -1,0 +1,53 @@
+ Recepcionista
+
+DNI: 12345678A
+Contraseña: Recepcion123
+
+👨‍💼 Administrador
+
+DNI: 87654321B
+Contraseña: A12345678
+
+🩺 Veterinarios
+
+Paula Gómez
+DNI: 11223344C
+Contraseña: VetPaula2024
+citas:
+3/6 10:00 rocky
+
+Marcos Ruiz
+DNI: 22334455D
+Contraseña: VetMarcos2024
+citas:
+2/6 12:00 Luna
+17/6 18:00 Luna
+30/5 16:00 Garfield
+
+Andrea Castro
+DNI: 33445566E
+Contraseña: VetAndrea2024
+
+Nombre: Daniel López
+DNI: 44556677F
+Contraseña: VetDaniel2024
+
+
+🧍 Cliente 1
+Marta Sánchez
+DNI: 98765432A
+3 Mascotas:
+Luna 2citas - 0atendidas
+Coco
+Garfield 2citas - 1 atendida
+
+🧍 Cliente 2
+Luis Ramírez
+DNI: 87654321B
+1 mascota:
+rocky -- 1 cita
+
+🧍 Cliente 3
+Carmen Torres
+DNI: 76543210C
+0 Mascotas

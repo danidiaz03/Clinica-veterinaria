@@ -1,0 +1,137 @@
+﻿@model ClinicaVeterinaria.Models.CrearCita
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-7">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-primary mb-4">🗓 Crear Cita</h3>
+                    <form method="get" asp-action="CrearCita" class="mb-4" id="formFecha">
+                        <input type="hidden" name="id" value="@Model.IdMascota" />
+                        <div class="mb-3">
+                            <label for="fecha" class="form-label">Selecciona un día:</label>
+                            <input type="date" id="fecha" name="fecha" class="form-control" value="@ViewBag.FechaSeleccionada" />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-outline-primary">🔍 Ver disponibilidad</button>
+                        </div>
+                    </form>
+
+                    <hr />
+                    <form asp-action="CrearCita" method="post" id="formCita">
+                        @if (TempData["Error"] != null)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @TempData["Error"]
+                            </div>
+                        }
+                        @Html.HiddenFor(model => model.IdMascota)
+                        @Html.HiddenFor(model => model.FechaCita, new { id = "fechaHoraCita" })
+
+                        <div class="mb-3">
+                            <label for="hora" class="form-label">🕐 Selecciona una hora:</label>
+                            <select id="hora" class="form-select" required>
+                                <option disabled selected>-- Elige una hora --</option>
+                                @foreach (var hora in ViewBag.HorasDisponibles as List<DateTime>)
+                                {
+                                    <option value="@hora.ToString("yyyy-MM-ddTHH:mm")">@hora.ToString("HH:mm")</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="IdEmple" class="form-label">👨‍⚕️ Selecciona un veterinario:</label>
+                            <select id="IdEmple" name="IdEmple" class="form-select" required>
+                                <option disabled selected>-- Selecciona hora primero --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <input asp-for="Motivo" placeholder="Motivo" class="form-control" />
+                            <span asp-validation-for="Motivo" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <input asp-for="Observaciones" placeholder="Observaciones" class="form-control" />
+                            <span asp-validation-for="Observaciones" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">💾 Confirmar Cita</button>
+                        </div>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <a asp-action="VerMascota" asp-route-id="@Model.IdMascota" class="btn btn-outline-secondary">🔙 Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const horasVeterinarios = @Html.Raw(Json.Serialize(ViewBag.VeterinariosPorHora));
+        const horaSelect = document.getElementById('hora');
+        const vetSelect = document.getElementById('IdEmple');
+        const fechaInput = document.getElementById('fechaHoraCita');
+        const formCita = document.getElementById('formCita');
+        const formFecha = document.getElementById('formFecha');
+
+        console.log("El script de validación se ha cargado correctamente.");
+
+        // Cuando se cambia la hora, se actualizan los veterinarios disponibles
+        horaSelect.addEventListener('change', function() {
+            console.log("Hora seleccionada: " + this.value);
+            const horaSeleccionada = this.value;
+            fechaInput.value = horaSeleccionada;
+            vetSelect.innerHTML = ''; // Reset veterinarians options
+
+            const vets = horasVeterinarios[horaSeleccionada];
+            if (vets && vets.length > 0) {
+                vets.forEach(vet => {
+                    const option = document.createElement('option');
+                    option.value = vet.idEmple;
+                    option.textContent = vet.nombre;
+                    vetSelect.appendChild(option);
+                });
+            } else {
+                const option = document.createElement('option');
+                option.disabled = true;
+                option.text = 'No disponible';
+                vetSelect.appendChild(option);
+            }
+        });
+
+        // Validar el formulario de fecha (GET)
+        formFecha.addEventListener('submit', function(e) {
+            const fechaSeleccionada = fechaInput.value;
+
+            console.log("Fecha seleccionada: " + fechaSeleccionada);
+
+            if (!fechaSeleccionada) {
+                e.preventDefault(); // Previene el envío del formulario
+
+                alert('Por favor, selecciona una fecha.');
+            }
+        });
+
+        // Validar formulario de POST antes de enviar
+        formCita.addEventListener('submit', function(e) {
+            console.log("Validación del formulario POST ejecutada.");
+
+            const horaSeleccionada = horaSelect.value;
+            const vetSeleccionado = vetSelect.value;
+
+            if (!horaSeleccionada || !vetSeleccionado) {
+                e.preventDefault(); // Previene el envío del formulario
+
+                if (!horaSeleccionada) {
+                    alert('Por favor, selecciona una hora.');
+                } else if (!vetSeleccionado) {
+                    alert('Por favor, selecciona un veterinario.');
+                }
+            }
+        });
+    </script>
+}

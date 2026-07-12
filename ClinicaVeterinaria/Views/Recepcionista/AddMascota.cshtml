@@ -1,0 +1,63 @@
+﻿@model ClinicaVeterinaria.Models.AddMascota
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4 text-primary">Añadir Mascota 🐾</h3>
+
+                    <form asp-action="AddMascota" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="mascota.IdCliente" class="form-label">ID Cliente</label>
+                            <input asp-for="mascota.IdCliente" class="form-control" readonly />
+                            <span asp-validation-for="mascota.IdCliente" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="mascota.Nombre" class="form-label">Nombre</label>
+                            <input asp-for="mascota.Nombre" class="form-control" placeholder="Nombre de la mascota" />
+                            <span asp-validation-for="mascota.Nombre" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="mascota.Tipo" class="form-label">Tipo de Mascota</label>
+                            <select asp-for="mascota.Tipo" class="form-select" required>
+                                <option value="">Selecciona el tipo</option>
+                                @foreach (var a in Model.tipos)
+                                {
+                                    <option value="@a.TiposMascota">@a.TiposMascota</option>
+                                }
+                            </select>
+                            <span asp-validation-for="mascota.Tipo" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="mascota.FechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+                            <input asp-for="mascota.FechaNacimiento" type="date" class="form-control"
+                                   value="@(Model.mascota.FechaNacimiento.HasValue ? Model.mascota.FechaNacimiento.Value.ToString("yyyy-MM-dd") : "")" />
+
+                            <span asp-validation-for="mascota.FechaNacimiento" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="mascota.Peso" class="form-label">Peso (kg)</label>
+                            <input asp-for="mascota.Peso" class="form-control" placeholder="Peso en kilogramos" />
+                            <span asp-validation-for="mascota.Peso" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="mascota.Sexo" class="form-label">Sexo</label>
+                            <select asp-for="mascota.Sexo" class="form-select" required>
+                                <option value="">Selecciona el sexo</option>
+                                <option value="M">Macho</option>
+                                <option value="H">Hembra</option>
+                            </select>
+                            <span asp-validation-for="mascota.Sexo" class="text-danger"></span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-paw"></i>  Añadir Mascota</button>
+                            <a asp-action="ListaMascotas" asp-route-id="@Model.mascota.IdCliente" class="btn btn-secondary btn-lg">🔙 Volver a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

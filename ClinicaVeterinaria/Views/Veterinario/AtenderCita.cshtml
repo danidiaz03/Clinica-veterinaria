@@ -1,0 +1,55 @@
+﻿@model ClinicaVeterinaria.Models.AtenderCitaViewModel
+
+
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4 ">
+                    <h3 class="text-center text-primary mb-3">@Model.Mascotas.FirstOrDefault(m => m.IdMascota == Model.Cita.IdMascota)?.Nombre</h3>
+                    <hr />
+
+                    <div class="mb-3">
+                        <strong>📅 Fecha: </strong> @Model.Cita.FechaCita.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                    <div class="mb-3">
+                        <strong>🏠 Motivo:</strong> @Model.Cita.Motivo
+                    </div>
+                    <div class="mb-4">
+                        <strong>🆔 Observaciones:</strong> @Model.Cita.Observaciones
+                    </div>
+                    <form asp-action="AtenderCita" method="post">
+                        <input type="hidden" asp-for="Atendercita.IdCita" />
+                        <input type="hidden" asp-for="Atendercita.IdEmpleado" />
+
+                        <div class="mb-3">
+                            <label asp-for="Atendercita.Descripcion" class="form-label"></label>
+                            <textarea asp-for="Atendercita.Descripcion" class="form-control"></textarea>
+                            <span asp-validation-for="Atendercita.Descripcion" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Atendercita.Tratamiento" class="form-label"></label>
+                            <textarea asp-for="Atendercita.Tratamiento" class="form-control"></textarea>
+                            <span asp-validation-for="Atendercita.Tratamiento" class="text-danger"></span>
+                        </div>
+
+                        <div class="text-center">
+                            
+                        </div>
+                        <center>
+                            <div class="form-group mt-2">
+                                <a asp-action="Index" asp-controller="Veterinario" class="btn btn-secondary ">🔙 Volver a la lista</a>
+                                <button type="submit" class="btn btn-success">💾 Guardar</button>
+                            </div>
+                        </center>
+                    </form>
+                    
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

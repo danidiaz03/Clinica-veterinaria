@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Clínica Veterinaria</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ClinicaVeterinaria.styles.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+@using ClinicaVeterinaria.Helpers
+@{
+    string? user = Context.Session.GetObject<Empleado>("Empleado")?.Tipo;
+    Empleado? empleado = Context.Session.GetObject<Empleado>("Empleado");
+}
+
+
+<body>
+        <nav class="nav-bar" id="nav-bar">
+            <div class="actionbtn">
+                <button id="closeSidebar">
+                <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="menu-content">
+               <div class="top-menu-content">
+
+               
+                @if (user == "Recepcionista")
+                {
+                    <a class="navbar-brand" asp-area="" asp-controller="Recepcionista" asp-action="Index"><i class="fas fa-paw"></i>Clínica Veterinaria</a>
+                }
+                else if (user == "Veterinario")
+                {
+                    <a class="navbar-brand" asp-area="" asp-controller="Veterinario" asp-action="Index"><i class="fas fa-paw"></i>Clínica Veterinaria</a>
+                }
+                else if (user == "Administrador")
+                {
+                <a class="navbar-brand" asp-area="" asp-controller="Administrador" asp-action="Index"><i class="fas fa-paw"></i>Veterinaria Díaz</a>
+                }
+                else{
+
+                }
+                @if (empleado != null)
+                {
+                    <div class="info-user">
+                        <div class="left">
+                            @empleado.Nombre.Substring(0, 1)
+                        </div>
+                        <div class="rigth">
+                            <span class="nombre">@empleado.Nombre</span>
+                            <span class="tipo">@empleado.Tipo</span>
+                        </div>
+                    </div>
+                }
+                </div>
+                <div class="bottom-menu-content">
+                    @if (user == "Recepcionista")
+                    {
+                        <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Recepcionista" asp-action="Index"><i class="fas fa-chart-pie"></i>Dashboard</a>
+                        </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Recepcionista" asp-action="VerCitasTotales"><i class="fas fa-calendar" ></i>Ver Citas</a>
+                        </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Recepcionista" asp-action="CrearCliente"><i class="fas fa-user-plus"></i>Nuevo Cliente</a>
+                        </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Recepcionista" asp-action="BuscarCliente"><i class="fa-solid fa-magnifying-glass"></i>Buscar Cliente</a>
+                        </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Recepcionista" asp-action="CitasNoCompletadas"><i class="fas fa-calendar"></i>Citas no acudidas</a>
+                        </div>
+
+                    }
+                    @if (user == "Veterinario")
+                    {
+                    <div class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Veterinario" asp-action="Index"><i class="fas fa-calendar-day"></i>Citas de hoy</a>
+                        </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Veterinario" asp-action="VerCitas"><i class="fas fa-calendar"></i>Todas las citas</a>
+                        </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Veterinario" asp-action="DiagnosticoAsistido"><i class="fas fa-robot"></i>Ayuda</a>
+                        </div>
+
+                    }
+                    @if (user == "Administrador")
+
+                    {
+                        <div class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Administrador" asp-action="Index"><i class="fas fa-users"></i>Empleados</a>
+                        </div>
+                    }
+                </div>
+
+                
+            
+            
+            </div>
+        </nav>
+
+    <div class="containers">
+        <div class="content">
+            @if (user == "Administrador" || user == "Veterinario" || user == "Recepcionista")
+            {
+                <div class="top-bar" id="top-bar">
+                    <button id="toggleSidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <a asp-action="Logout" asp-controller="Home">
+                        <button type="submit" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
+                    </a>
+                </div>
+            }
+            <main role="main" class="main">
+                <div class="container">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+        <footer class="footer text-center bg-dark  text-white ">
+            <div class="">
+                &copy; Daniel Díaz 2025 - Clínica Veterinaria Díaz - <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-white">Privacidad</a>
+            </div>
+        </footer>
+
+    </div>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function() {
+            $("#toggleSidebar").click(function() {
+                $("#nav-bar").toggle();
+            });
+        });
+
+        $(document).ready(function() {
+            $("#closeSidebar").click(function() {
+                $("#nav-bar").toggle();
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

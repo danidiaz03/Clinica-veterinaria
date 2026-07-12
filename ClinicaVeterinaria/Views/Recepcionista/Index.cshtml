@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.Title = "Panel del Recepcionista";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 text-center">Panel del Recepcionista</h2>
+
+<div class="dashboard row mb-4">
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stat-card card shadow-sm">
+            <div class="left">
+                <i class="fas fa-user-friends"></i>
+            </div>
+            <div class="right">
+                <h3 class="card-text display-6">@ViewBag.TotalClientes</h3>
+                <p>Total Clientes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stat-card card shadow-sm">
+            <div class="left">
+                <i class="fas fa-paw bg-verde"></i>
+            </div>
+            <div class="right">
+                <h3 class="card-text display-6">@ViewBag.TotalMascotas</h3>
+                <p>Total Mascotas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stat-card card shadow-sm">
+            <div class="left">
+                <i class="fas fa-calendar-day bg-amarillo"></i>
+            </div>
+            <div class="right">
+                <h3 class="card-text display-6">@ViewBag.CitasHoy</h3>
+                <p>Citas Hoy</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="stat-card card shadow-sm">
+            <div class="left">
+                <i class="fas fa-clock bg-rojo"></i>
+            </div>
+            <div class="right">
+                <h3 class="card-text display-6">@ViewBag.CitasPendientes</h3>
+                <p>Citas Pendientes</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-3 text-center">Accesos rápidos</h4>
+<div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+    <a asp-action="CrearCliente">
+        <button class="btn btn-primary">
+            <i class="fas fa-user-plus"></i>
+            Nuevo Cliente
+        </button>
+    </a>
+    <a asp-action="BuscarCliente">
+        <button class="btn btn-success">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Buscar Cliente
+        </button>
+    </a>
+    <a asp-action="VerCitasTotales">
+        <button class="btn btn-secondary">
+            <i class="fas fa-calendar-plus"></i>
+            Ver todas las citas
+        </button>
+    </a>
+</div>

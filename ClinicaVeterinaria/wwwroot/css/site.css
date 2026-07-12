@@ -1,0 +1,342 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.imgMascota {
+  width: 50px;
+}
+
+#form {
+  background-image: url("/fondo1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 22px;
+  height: 50vh;
+}
+
+#Tit {
+  text-shadow: 2px 2px 0px black, -2px -2px 0px black, 2px -2px 0px black,
+    -2px 2px 0px black;
+}
+
+#imagen-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+:root {
+  --primary-color: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary-color: #10b981;
+  --accent-color: #f59e0b;
+  --danger-color: #ef4444;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.bg-azul {
+  background-color: var(--primary-color) !important;
+}
+.bg-verde {
+  background-color: var(--secondary-color) !important;
+}
+.bg-amarillo {
+  background-color: var(--accent-color) !important;
+}
+.bg-rojo {
+  background-color: var(--danger-color) !important;
+}
+
+body {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--background);
+  min-height: 550px;
+}
+.main {
+  margin-bottom: 110px;
+}
+footer {
+  height: 50px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #343a40;
+  color: white;
+  text-align: center;
+}
+
+#top-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  width: 100%;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+#top-bar button {
+  margin-right: 10px;
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+#closeSidebar {
+  display: none;
+  font-size: 1.6rem;
+}
+
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  background: var(--surface);
+  width: 400px;
+  height: 100vh;
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: none;
+  text-align: center;
+}
+
+.nav-bar .menu-content .top-menu-content {
+  padding: 2rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-bar .menu-content .top-menu-content a.navbar-brand i {
+  margin-right: 10px;
+}
+.nav-bar .menu-content .top-menu-content a.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.nav-bar .menu-content .info-user {
+  display: flex;
+  flex-direction: row;
+  width: 80%;
+  margin-top: 1rem;
+  margin-left: 10%;
+  align-content: center;
+  justify-content: center;
+  background: var(--background);
+  padding: 0.75rem;
+  border-radius: 12px;
+  gap: 0.75rem;
+}
+
+.nav-bar .menu-content .info-user .left {
+  display: flex;
+  flex-direction: column;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.nav-bar .menu-content .info-user .rigth {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-bar .menu-content .top-menu-content .info-user .rigth span.nombre {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.nav-bar .menu-content .top-menu-content .info-user .rigth span.tipo {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+.nav-bar .menu-content .bottom-menu-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 2rem 1rem;
+  justify-content: center;
+}
+.nav-bar .menu-content .bottom-menu-content .nav-item {
+  margin: 0.25rem 1rem;
+}
+
+.nav-bar .menu-content .bottom-menu-content .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+.nav-bar .menu-content .bottom-menu-content .nav-link:hover {
+  background: var(--primary-color);
+  color: white;
+}
+.nav-bar .menu-content .bottom-menu-content .nav-link a {
+  display: flex;
+  align-items: center;
+}
+.dashboard .card {
+  background-color: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.dashboard .stat-card {
+  display: flex;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  height: 150px;
+}
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.dashboard .stat-card .left {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+}
+.dashboard .stat-card .left i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background-color: var(--primary-color);
+}
+.dashboard .stat-card .right {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+}
+.dashboard .stat-card .right h3 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+.dashboard .stat-card .right p {
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .nav-bar .menu-content .top-menu-content {
+    padding-top: 0px;
+  }
+
+  .nav-bar .actionbtn {
+    padding: 1rem 1.5rem 0;
+    display: flex;
+    justify-content: end;
+  }
+
+  .nav-bar {
+    position: absolute;
+    top: 0;
+    background-color: white;
+    height: auto;
+  }
+
+  #closeSidebar {
+    display: block;
+  }
+}
+
+@media (max-width: 500px) {
+  .nav-bar {
+    width: 100%;
+    background-color: white;
+    position: fixed;
+    top: 0;
+  }
+}
+
+.containers {
+  display: flex; /* 1. Convierte el contenedor en un layout flex */
+  flex-direction: column; /* 2. Apila los elementos verticalmente (contenido arriba, footer abajo) */
+  min-height: 100vh; /* 3. Asegura que el contenedor ocupe AL MENOS el 100% de la altura de la pantalla */
+  /* Tus otras propiedades est�n bien */
+  margin: 0px;
+  padding: 0px;
+  width: 100%;
+}
+
+.containers .content {
+  flex: 1;
+}

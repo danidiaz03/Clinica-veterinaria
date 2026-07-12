@@ -1,0 +1,71 @@
+﻿@model ClinicaVeterinaria.Models.EditEmple
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4 text-primary">Editar Empleado</h3>
+
+                    <form asp-action="Editar" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input asp-for="Empleado.IdEmple" hidden />
+
+                        <div class="mb-3">
+                            <label asp-for="Empleado.Nombre" class="form-label"></label>
+                            <input asp-for="Empleado.Nombre" class="form-control" />
+                            <span asp-validation-for="Empleado.Nombre" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Empleado.telefono" class="form-label">Teléfono</label>
+                            <input asp-for="Empleado.telefono" class="form-control" />
+                            <span asp-validation-for="Empleado.telefono" class="text-danger"></span>
+                            @if (TempData["ErrorTFNO"] != null)
+                            {
+                                <span class="text-danger">@TempData["ErrorTFNO"]</span>
+                            }
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Empleado.DNI" class="form-label"></label>
+                            <input asp-for="Empleado.DNI" class="form-control" />
+                            <span asp-validation-for="Empleado.DNI" class="text-danger"></span>
+                            @if (TempData["ErrorDNI"] != null)
+                            {
+                                <span class="text-danger">@TempData["ErrorDNI"]</span>
+                            }
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Empleado.Correo" class="form-label"></label>
+                            <input asp-for="Empleado.Correo" class="form-control" />
+                            <span asp-validation-for="Empleado.Correo" class="text-danger"></span>
+                            @if (TempData["ErrorCorreo"] != null)
+                            {
+                                <span class="text-danger">@TempData["ErrorCorreo"]</span>
+                            }
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Empleado.Tipo" class="form-label">Tipo</label>
+                            <select asp-for="Empleado.Tipo" class="form-select" required>
+                                @foreach (var a in Model.tipos)
+                                {
+                                    <option value="@a.tipo">@a.tipo</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Empleado.Tipo" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">💾 Guardar Cambios</button>
+                            <a asp-action="Index" asp-controller="Administrador" class="btn btn-secondary btn-lg">🔙 Volver a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

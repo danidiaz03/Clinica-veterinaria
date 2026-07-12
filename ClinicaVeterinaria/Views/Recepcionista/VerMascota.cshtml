@@ -1,0 +1,51 @@
+﻿@model ClinicaVeterinaria.Models.Mascota
+
+@{
+    ViewData["Title"] = "Ver Mascota";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-primary mb-4">Información de la Mascota</h3>
+
+                    <div class="mb-3">
+                        <label class="form-label">ID de la Mascota</label>
+                        <input type="text" class="form-control" value="@Model.IdMascota" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" value="@Model.Nombre" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Mascota</label>
+                        <input type="text" class="form-control" value="@Model.Tipo" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha de Nacimiento</label>
+                        <input type="text" class="form-control" value="@(Model.FechaNacimiento.HasValue ? Model.FechaNacimiento.Value.ToString("yyyy-MM-dd") : "")" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Peso (kg)</label>
+                        <input type="text" class="form-control" value="@Model.Peso.ToString("0.00")" readonly />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Sexo</label>
+                        <input type="text" class="form-control" value="@Model.Sexo" readonly />
+                    </div>
+
+                    <div class="d-grid">
+                        <a asp-action="ListaMascotas" asp-route-id="@Model.IdCliente" class="btn btn-secondary btn-lg">🔙 Volver a la lista</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

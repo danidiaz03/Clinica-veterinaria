@@ -1,0 +1,52 @@
+﻿@model ClinicaVeterinaria.Models.CitayMascota
+
+@{
+    ViewData["Title"] = "Citas de hoy";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">📅 Citas para hoy</h2>
+
+    <div class="mb-3 d-flex justify-content-between align-items-center">
+        <h4>Listado de citas</h4>
+    </div>
+
+    @if (!Model.citas.Any())
+    {
+        <div class="alert alert-info">No hay citas para hoy.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Mascota</th>
+                    <th>Motivo</th>
+                    <th>Observaciones</th>
+                    <th>Historial</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cita in Model.citas)
+                {
+                    <tr>
+                        <td>@cita.FechaCita.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@Model.mascotas.FirstOrDefault(m => m.IdMascota == cita.IdMascota)?.Nombre</td>
+                        <td>@cita.Motivo</td>
+                        <td>@cita.Observaciones</td>
+                        <td>
+                            <a asp-action="VerHistorial" asp-route-id="@Model.mascotas.FirstOrDefault(m => m.IdMascota == cita.IdMascota)?.IdMascota" class="btn btn-info btn-sm me-1">🩺 Ver Historial</a>
+                        </td>
+                        <td>
+                            <a asp-action="AtenderCita" asp-route-id="@cita.IdCita" class="btn btn-success btn-sm me-1">🩺 Atender</a>
+                        </td>   
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    }
+</div>

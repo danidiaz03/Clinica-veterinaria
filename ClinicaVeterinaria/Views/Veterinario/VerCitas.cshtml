@@ -1,0 +1,99 @@
+﻿
+@model ClinicaVeterinaria.Models.CitasyMascotas
+@{
+    ViewData["Title"] = "Citas del Veterinario";
+    var fechaHoy = DateTime.Today;
+}
+
+<h2 class="text-center mb-4">Citas del Veterinario</h2>
+
+
+<h4>Citas pendientes</h4>
+@if (Model.Citas.Any(c => c.FechaCita >= fechaHoy && !c.Completada))
+{
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Mascota</th>
+                <th>Tipo</th>
+                <th>Fecha Nacimiento</th>
+                <th>Historial</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cita in Model.Citas.Where(c => c.FechaCita >= fechaHoy && !c.Completada).OrderBy(c => c.FechaCita))
+            {
+                var mascota = Model.Mascotas.FirstOrDefault(m => m.IdMascota == cita.IdMascota);
+                var cliente = Model.Clientes.FirstOrDefault(cl => cl.IdCliente == mascota?.IdCliente);
+                <tr>
+                    <td>@cita.FechaCita.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@cliente?.Nombre</td>
+                    <td>@mascota?.Nombre</td>
+                    <td>@mascota?.Tipo</td>
+                    <td>@mascota?.FechaNacimiento</td>
+                    <td>
+                        <a asp-action="VerHistorial" asp-route-id="@mascota?.IdMascota" class="btn btn-info btn-sm me-1">🩺 Ver Historial</a>
+                    </td>
+                    <td>
+                        <a asp-action="AtenderCita" asp-route-id="@cita.IdCita" class="btn btn-success btn-sm me-1">🩺 Atender</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">No hay citas pendientes.</div>
+}
+
+<h4 class="mt-5">Citas completadas</h4>
+@if (Model.Citas.Any(c => c.Completada))
+{
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped mt-3 mb-5">
+        <thead class="table-dark">
+            <tr>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Mascota</th>
+                <th>Tipo</th>
+                <th>Fecha Nacimiento</th>
+                <th>Historial</th>
+                <th>Diagnóstico</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cita in Model.Citas.Where(c => c.Completada).OrderBy(c => c.FechaCita))
+            {
+                var mascota = Model.Mascotas.FirstOrDefault(m => m.IdMascota == cita.IdMascota);
+                var cliente = Model.Clientes.FirstOrDefault(cl => cl.IdCliente == mascota?.IdCliente);
+                <tr>
+                    <td>@cita.FechaCita.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@cliente?.Nombre</td>
+                    <td>@mascota?.Nombre</td>
+                    <td>@mascota?.Tipo</td>
+                    <td>@mascota?.FechaNacimiento?.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a asp-action="VerHistorial" asp-route-id="@mascota?.IdMascota" class="btn btn-info btn-sm me-1">🩺 Ver Historial</a>
+                    </td>
+                    <td>
+                        <a asp-action="VerDiagnostico" asp-route-id="@cita.IdCita" class="btn btn-success btn-sm me-1">🩺 Ver Diagnóstico</a>
+                    </td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+     <div class="alert alert-info">No hay citas anteriores.</div>
+    
+}

@@ -8,6 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// Permite mostrar la app dentro de danieldiaz.es (el navegador de danielOS).
+// Quién puede incrustarla lo decide la cabecera Content-Security-Policy de más abajo.
+builder.Services.AddAntiforgery(o => o.SuppressXFrameOptionsHeader = true);
+
 builder.Services.AddTransient<IRepositorioTipos, RepositorioTipos>();
 builder.Services.AddTransient<IRepositorioEmpleados, RepositorioEmpleados>();
 builder.Services.AddTransient<IRepositorioClientes, RepositorioClientes>();
@@ -30,6 +34,14 @@ builder.Services.AddSession(options =>
 });
 builder.Services.AddHttpContextAccessor();
 var app = builder.Build();
+
+// Solo la propia app y danieldiaz.es pueden mostrarla dentro de un iframe.
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["Content-Security-Policy"] =
+        "frame-ancestors 'self' https://danieldiaz.es https://*.danieldiaz.es";
+    await next();
+});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
